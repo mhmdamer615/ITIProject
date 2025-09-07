@@ -1,0 +1,52 @@
+﻿@model TrainingManagement.BLL.VM.DashBord.DashboardVM
+
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">📊 Training Management Dashboard</h2>
+
+    <div class="row text-center">
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-sm border-primary">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">📘 Courses</h5>
+                    <p class="display-6 fw-bold">@ViewBag.CoursesCount</p>
+                    <a asp-controller="Course" asp-action="Index" class="btn btn-sm btn-outline-primary">View Courses</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-sm border-success">
+                <div class="card-body">
+                    <h5 class="card-title text-success">👤 Users</h5>
+                    <p class="display-6 fw-bold">@ViewBag.UsersCount</p>
+                    <a asp-controller="User" asp-action="Index" class="btn btn-sm btn-outline-success">View Users</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-sm border-warning">
+                <div class="card-body">
+                    <h5 class="card-title text-warning">🗓️ Sessions</h5>
+                    <p class="display-6 fw-bold">@ViewBag.SessionsCount</p>
+                    <a asp-controller="Session" asp-action="Index" class="btn btn-sm btn-outline-warning">View Sessions</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card shadow-sm border-danger">
+                <div class="card-body">
+                    <h5 class="card-title text-danger">✅ Grades</h5>
+                    <p class="display-6 fw-bold">@ViewBag.GradesCount</p>
+                    <a asp-controller="Grade" asp-action="Index" class="btn btn-sm btn-outline-danger">View Grades</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

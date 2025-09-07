@@ -1,0 +1,26 @@
+﻿@model TrainingManagement.BLL.VM.User.UserVM
+
+@{
+    ViewData["Title"] = "User Details";
+}
+
+<h2>@Model.FirstName @Model.LastName</h2>
+<p><b>Email:</b> @Model.Email</p>
+<p><b>Role:</b> @Model.Role</p>
+
+@if (Model.Courses.Any())
+{
+    <h3>Courses Taught:</h3>
+    <ul>
+        @foreach (var c in Model.Courses)
+        {
+            <li>@c.Name (@c.Category)</li>
+        }
+    </ul>
+}
+else
+{
+    <p><i>No courses assigned.</i></p>
+}
+
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>

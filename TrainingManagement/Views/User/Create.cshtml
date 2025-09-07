@@ -1,0 +1,13 @@
+﻿@model TrainingManagement.BLL.VM.User.UserVM
+
+@{
+    ViewData["Title"] = "Create User";
+}
+
+<h2>Create User</h2>
+
+<form asp-action="Create" method="post">
+    <partial name="_UserForm" model="Model" />
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

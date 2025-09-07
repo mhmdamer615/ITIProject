@@ -1,0 +1,10 @@
+﻿@model TrainingManagement.BLL.VM.Session.BaseSessionVM
+
+<h2>Edit Session</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_SessionForm" model="Model" />
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

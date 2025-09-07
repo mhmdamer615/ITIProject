@@ -1,0 +1,46 @@
+﻿@model TrainingManagement.BLL.VM.PagedResult<TrainingManagement.BLL.VM.Grade.GradeDetailsVM>
+
+<h2>Grades</h2>
+
+<form method="get" class="mb-3">
+    <input type="text" name="search" value="@Context.Request.Query["search"]" class="form-control" placeholder="Search by TraineeName" />
+    <button type="submit" class="btn btn-primary mt-2">Search</button>
+</form>
+
+<a asp-action="Create" class="btn btn-success mb-3">+ Add Grade</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Trainee</th>
+            <th>Session</th>
+            <th>Value</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var g in Model.Items)
+        {
+            <tr>
+                <td>@g.TraineeName</td>
+                <td>@g.SessionName</td>
+                <td>@g.Value</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@g.Id" class="btn btn-sm btn-primary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@g.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<nav>
+    <ul class="pagination">
+        @for (int i = 1; i <= Model.TotalPages; i++)
+        {
+            <li class="page-item @(i == Model.PageNumber ? "active" : "")">
+                <a class="page-link" asp-action="Index" asp-route-search="@Context.Request.Query["search"]" asp-route-page="@i">@i</a>
+            </li>
+        }
+    </ul>
+</nav>

@@ -1,0 +1,13 @@
+﻿@model TrainingManagement.BLL.VM.Course.CreateCourseVM
+
+@{
+    ViewData["Title"] = "Create Course";
+}
+
+<h2>Create Course</h2>
+
+<form asp-action="Create" method="post">
+    <partial name="_CourseForm" model="Model" />
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

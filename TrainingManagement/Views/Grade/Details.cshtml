@@ -1,0 +1,12 @@
+﻿@model TrainingManagement.BLL.VM.Grade.GradeDetailsVM
+
+<h2>Grade Details</h2>
+
+<div>
+    <h4>Trainee: @Model.TraineeName</h4>
+    <p>Course: @Model.CourseName</p>
+    <p>Session: @Model.SessionName</p>
+    <p>Value: <strong>@Model.Value</strong></p>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>

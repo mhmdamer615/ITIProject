@@ -1,0 +1,21 @@
+﻿@model TrainingManagement.BLL.VM.Grade.GradeVM
+
+
+<div class="form-group">
+    <label>Trainee</label>
+    <select asp-for="TraineeId" asp-items="ViewBag.Trainees" class="form-control">
+        <option value="">-- Select Trainee --</option>
+    </select>
+</div>
+<div class="form-group">
+    <label>Session</label>
+    <select asp-for="SessionId" asp-items="ViewBag.Sessions" class="form-control">
+        <option value="">-- Select Session --</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Value</label>
+    <input asp-for="Value" class="form-control" />
+    <span asp-validation-for="Value" class="text-danger"></span>
+</div>

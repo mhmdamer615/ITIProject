@@ -1,0 +1,11 @@
+﻿@model TrainingManagement.BLL.VM.Grade.GradeVM
+
+
+<h2>Create Grade</h2>
+
+<form asp-action="Create" method="post">
+    @Html.Partial("_GradeForm", Model)
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
